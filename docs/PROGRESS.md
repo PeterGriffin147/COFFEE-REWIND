@@ -2,6 +2,14 @@
 
 > 最后更新 2026-12-15｜**v1.1.0 Post-Jam Edition 第一阶段完成，待确认美术方向**。比赛版记录从 2026-12-12 条目起保留。
 
+## 2026-12-15 · 赛后工程迁移至 F 盘
+
+**已完成**　赛后分支 `post-jam/art-overhaul` 的工作树已迁至 `F:\GODOT\coffee-rewind-post-jam`。打开此目录的 `project.godot` 运行新版。跨盘复制时 1,267 个文件的 SHA-256 全部匹配。Git 已指向新路径，旧 C 盘工作树已移除。新目录已完成 Godot 4.7.2 导入、Compatibility 窗口启动和 348 组平台轮廓核对，差异为零。
+
+原版仍在 `F:\GODOT\coffee-rewind`，保留未提交工作和发布包。两个工作树共用该目录下的 `.git`，请保留原目录。
+
+**未验证**　此次路径迁移未重新导出 Windows 或 Web。**待确认**　第一阶段美术方向仍待确认。
+
 ## 2026-12-15 · Post-Jam 第一阶段
 
 [审计报告](ART_OVERHAUL.md) · [引用索引](ART_REFERENCES.md) · [四件合照](../art_source/renders/style.png) · [多角度](../art_source/renders/turntables.png) · [实机前后对比](../art_source/renders/compare.png) · [授权与 AI 使用](ASSET_CREDITS.md)
