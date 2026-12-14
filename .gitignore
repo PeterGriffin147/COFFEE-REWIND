@@ -16,3 +16,7 @@
 Thumbs.db
 desktop.ini
 *.tmp
+
+# Local Blender / Python backups
+/art_source/**/*.blend[0-9]*
+/art_source/**/__pycache__/

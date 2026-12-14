@@ -1,0 +1,658 @@
+{
+  "units": "bytes, ms, frames/s. Compared in-memory ZIPs use the same historical txt files.",
+  "settings": "Godot 4.7.2 Steam / RTX 4070 / GL 3.3 / 1280x720 / vsync off / fixed-fps 60 / Dummy audio / seed 3",
+  "packages": {
+    "Web": {
+      "v10_sha256": "c952639c37343c4b5a8e9809962a33071c447401be4534d7b22b32f3d1d724e8",
+      "v10_archive": 20172671,
+      "v10": {
+        "zip_deflate6": 20309499,
+        "files": 14,
+        "pck": 17797272,
+        "pck_entries": 160
+      },
+      "pilot": {
+        "zip_deflate6": 22279120,
+        "files": 14,
+        "pck": 20076112,
+        "pck_entries": 182
+      }
+    },
+    "Windows": {
+      "v10_sha256": "3c58aad05b32db8ccd9cb928b7457dfc1953ebe99a4ff4fe74f483f05925238b",
+      "v10_archive": 48824561,
+      "v10": {
+        "zip_deflate6": 49180037,
+        "files": 6,
+        "pck": 17797272,
+        "pck_entries": 160
+      },
+      "pilot": {
+        "zip_deflate6": 51149657,
+        "files": 6,
+        "pck": 20076112,
+        "pck_entries": 182
+      }
+    }
+  },
+  "old": {
+    "runs": [
+      {
+        "frames": 12536.0,
+        "fps": 964.472023502466,
+        "ms": 1.03683671027441,
+        "p95": 1.312,
+        "mem": 106534740.0,
+        "tex": 33755455.0,
+        "draws": 161.436821952776,
+        "primitives": 95549.0874282068
+      },
+      {
+        "frames": 12536.0,
+        "fps": 971.714925691636,
+        "ms": 1.02910840778558,
+        "p95": 1.3,
+        "mem": 106532500.0,
+        "tex": 33755455.0,
+        "draws": 161.436821952776,
+        "primitives": 95549.0874282068
+      },
+      {
+        "frames": 12536.0,
+        "fps": 971.248156925687,
+        "ms": 1.02960298340779,
+        "p95": 1.303,
+        "mem": 106538948.0,
+        "tex": 33755455.0,
+        "draws": 161.436821952776,
+        "primitives": 95549.0874282068
+      }
+    ],
+    "mean": {
+      "frames": 12536.0,
+      "fps": 969.145035373263,
+      "ms": 1.0318493671559268,
+      "p95": 1.305,
+      "mem": 106535396.0,
+      "tex": 33755455.0,
+      "draws": 161.436821952776,
+      "primitives": 95549.0874282068
+    },
+    "triangles": 71124,
+    "texture_bytes": 6964353,
+    "models": {
+      "coffee1.glb": {
+        "triangles": 1276,
+        "bytes": 29384,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee2.glb": {
+        "triangles": 8542,
+        "bytes": 189232,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee3.glb": {
+        "triangles": 7932,
+        "bytes": 175812,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee4.glb": {
+        "triangles": 7932,
+        "bytes": 175812,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee5.glb": {
+        "triangles": 8542,
+        "bytes": 189232,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee6.glb": {
+        "triangles": 7932,
+        "bytes": 175812,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee7.glb": {
+        "triangles": 7932,
+        "bytes": 175812,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee_bean_-_pbr.glb": {
+        "triangles": 1200,
+        "bytes": 4818664,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0",
+          "TEXCOORD_1",
+          "TEXCOORD_2",
+          "TEXCOORD_3",
+          "TEXCOORD_4",
+          "TEXCOORD_5",
+          "TEXCOORD_6",
+          "TEXCOORD_7",
+          "TEXCOORD_8",
+          "TEXCOORD_9"
+        ]
+      },
+      "foam1.glb": {
+        "triangles": 7932,
+        "bytes": 175800,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "foam2.glb": {
+        "triangles": 7932,
+        "bytes": 175816,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "carton-small.glb": {
+        "triangles": 74,
+        "bytes": 8352,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "chocolate-wrapper.glb": {
+        "triangles": 118,
+        "bytes": 11720,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "cookie-chocolate.glb": {
+        "triangles": 136,
+        "bytes": 12344,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "cookie.glb": {
+        "triangles": 68,
+        "bytes": 7532,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "croissant.glb": {
+        "triangles": 162,
+        "bytes": 14352,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "cup-saucer.glb": {
+        "triangles": 116,
+        "bytes": 7848,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "cup.glb": {
+        "triangles": 112,
+        "bytes": 8008,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "donut-chocolate.glb": {
+        "triangles": 120,
+        "bytes": 12568,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "honey.glb": {
+        "triangles": 140,
+        "bytes": 14888,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "utensil-spoon.glb": {
+        "triangles": 46,
+        "bytes": 6128,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "slime.glb": {
+        "triangles": 2880,
+        "bytes": 68224,
+        "slots": 3,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      }
+    },
+    "textures": {
+      "coffee_bean_-_pbr_0.png": 1029332,
+      "coffee_bean_-_pbr_1.png": 675874,
+      "coffee_bean_-_pbr_2.png": 3015945,
+      "colormap.png": 10715,
+      "wood_table_diff_1k.jpg": 987969,
+      "wood_table_nor_gl_1k.jpg": 625535,
+      "wood_table_rough_1k.jpg": 618983
+    }
+  },
+  "pilot": {
+    "runs": [
+      {
+        "frames": 12536.0,
+        "fps": 950.043663661201,
+        "ms": 1.0525832003829,
+        "p95": 1.322,
+        "mem": 106754140.0,
+        "tex": 46338364.0,
+        "draws": 194.722718570517,
+        "primitives": 99055.4548500319
+      },
+      {
+        "frames": 12536.0,
+        "fps": 953.394261533933,
+        "ms": 1.04888401403957,
+        "p95": 1.323,
+        "mem": 106736292.0,
+        "tex": 46338364.0,
+        "draws": 194.722718570517,
+        "primitives": 99055.4548500319
+      },
+      {
+        "frames": 12536.0,
+        "fps": 939.415423723492,
+        "ms": 1.06449178366305,
+        "p95": 1.359,
+        "mem": 106741652.0,
+        "tex": 46338364.0,
+        "draws": 194.722718570517,
+        "primitives": 99055.4548500319
+      }
+    ],
+    "mean": {
+      "frames": 12536.0,
+      "fps": 947.6177829728754,
+      "ms": 1.0553196660285067,
+      "p95": 1.3346666666666667,
+      "mem": 106744028.0,
+      "tex": 46338364.0,
+      "draws": 194.722718570517,
+      "primitives": 99055.4548500319
+    },
+    "triangles": 87838,
+    "texture_bytes": 8718573,
+    "models": {
+      "coffee1.glb": {
+        "triangles": 1276,
+        "bytes": 29384,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee2.glb": {
+        "triangles": 8542,
+        "bytes": 189232,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee3.glb": {
+        "triangles": 7932,
+        "bytes": 175812,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee4.glb": {
+        "triangles": 7932,
+        "bytes": 175812,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee5.glb": {
+        "triangles": 8542,
+        "bytes": 189232,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee6.glb": {
+        "triangles": 7932,
+        "bytes": 175812,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee7.glb": {
+        "triangles": 7932,
+        "bytes": 175812,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "coffee_bean_-_pbr.glb": {
+        "triangles": 1200,
+        "bytes": 4818664,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0",
+          "TEXCOORD_1",
+          "TEXCOORD_2",
+          "TEXCOORD_3",
+          "TEXCOORD_4",
+          "TEXCOORD_5",
+          "TEXCOORD_6",
+          "TEXCOORD_7",
+          "TEXCOORD_8",
+          "TEXCOORD_9"
+        ]
+      },
+      "foam1.glb": {
+        "triangles": 7932,
+        "bytes": 175800,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "foam2.glb": {
+        "triangles": 7932,
+        "bytes": 175816,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "carton-small.glb": {
+        "triangles": 74,
+        "bytes": 8352,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "chocolate-wrapper.glb": {
+        "triangles": 118,
+        "bytes": 11720,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "cookie-chocolate.glb": {
+        "triangles": 136,
+        "bytes": 12344,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "cookie.glb": {
+        "triangles": 68,
+        "bytes": 7532,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "croissant.glb": {
+        "triangles": 162,
+        "bytes": 14352,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "cup-saucer.glb": {
+        "triangles": 116,
+        "bytes": 7848,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "cup.glb": {
+        "triangles": 112,
+        "bytes": 8008,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "donut-chocolate.glb": {
+        "triangles": 120,
+        "bytes": 12568,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "honey.glb": {
+        "triangles": 140,
+        "bytes": 14888,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "utensil-spoon.glb": {
+        "triangles": 46,
+        "bytes": 6128,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TANGENT",
+          "TEXCOORD_0"
+        ]
+      },
+      "crema.glb": {
+        "triangles": 2044,
+        "bytes": 1691412,
+        "slots": 1,
+        "attributes": [
+          "COLOR_0",
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "demitasse.glb": {
+        "triangles": 4240,
+        "bytes": 229712,
+        "slots": 1,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "espresso.glb": {
+        "triangles": 3424,
+        "bytes": 94124,
+        "slots": 2,
+        "attributes": [
+          "COLOR_0",
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "macchiato.glb": {
+        "triangles": 7006,
+        "bytes": 227712,
+        "slots": 5,
+        "attributes": [
+          "COLOR_0",
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      },
+      "slime.glb": {
+        "triangles": 2880,
+        "bytes": 68224,
+        "slots": 3,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ]
+      }
+    },
+    "textures": {
+      "coffee_bean_-_pbr_0.png": 1029332,
+      "coffee_bean_-_pbr_1.png": 675874,
+      "coffee_bean_-_pbr_2.png": 3015945,
+      "colormap.png": 10715,
+      "crema_CremaRelief.png": 835767,
+      "crema_CremaTint.png": 790192,
+      "demitasse_KilnTransfer.png": 128261,
+      "wood_table_diff_1k.jpg": 987969,
+      "wood_table_nor_gl_1k.jpg": 625535,
+      "wood_table_rough_1k.jpg": 618983
+    }
+  }
+}

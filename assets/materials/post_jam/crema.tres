@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/post_jam/crema_CremaTint.png" id="1_color"]
+[ext_resource type="Texture2D" path="res://assets/models/post_jam/crema_CremaRelief.png" id="2_normal"]
+
+[resource]
+resource_name = "Frothed oat milk"
+albedo_color = Color(0.715, 0.765, 0.835, 1)
+albedo_texture = ExtResource("1_color")
+metallic_specular = 0.25
+roughness = 0.59
+normal_enabled = true
+normal_scale = 0.85
+normal_texture = ExtResource("2_normal")

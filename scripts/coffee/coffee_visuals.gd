@@ -18,6 +18,11 @@ const FIXED := [
 ]
 const MILK := preload("res://assets/materials/foam1.glb")
 const CREAM := preload("res://assets/materials/foam2.glb")
+# 仅替换两个模板的显示网格。原顶盖、水平尺寸和中心仍是所有布局的基准。
+const PILOT_MESHES := {
+	COFFEE: preload("res://assets/models/post_jam/espresso.glb"),
+	MILK: preload("res://assets/models/post_jam/crema.glb"),
+}
 ## 漂浮平台的基础厚度（米），再乘返程厚度倍率。
 @export_range(0.02, 0.6, 0.01) var drop_depth := 0.22
 ## 返程局部 X、Z 尺寸倍率，检查点、坡底和终点保持原水平尺寸。
@@ -31,6 +36,7 @@ const CREAM := preload("res://assets/materials/foam2.glb")
 @export var factors: Dictionary[StringName, float] = {}
 var _meshes: Dictionary[PackedScene, Mesh] = {}
 var _rims: Dictionary[Mesh, PackedVector2Array] = {}
+var _fit_boxes: Dictionary[Mesh, AABB] = {}
 var _area_scale: Dictionary[Mesh, float] = {}
 
 
@@ -55,14 +61,27 @@ func mesh_for_scene(asset: PackedScene) -> Mesh:
 		var source := asset.instantiate()
 		var part := source.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 		var mesh := part.mesh
-		if asset != COFFEE and asset in VARIANTS:
-			# 每种变体只复制一次，共享原咖啡色，不改写导入资源的材质。
+		if PILOT_MESHES.has(asset):
+			var original := mesh.get_aabb()
+			var rim := _top_rim(mesh)
+			var sample: Node = PILOT_MESHES[asset].instantiate()
+			var display := sample.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+			mesh = display.mesh
+			sample.free()
+			_rims[mesh] = rim
+			# 只把新液滴的高度规格用于去程与上浮，避免倒角改变 XZ 归一化。
+			var frame := mesh.get_aabb()
+			original.position.y = frame.position.y
+			original.size.y = frame.size.y
+			_fit_boxes[mesh] = original
+		elif asset in VARIANTS:
+			# 每种变体只复制一次，沿用共享的咖啡底色，不改写导入资源。
 			var base := mesh_for_scene(COFFEE)
 			mesh = mesh.duplicate() as Mesh
 			mesh.surface_set_material(0, base.surface_get_material(0))
 			mesh.resource_name = asset.resource_path.get_file()
 			_rims[mesh] = _top_rim(mesh)
-			var box := base.get_aabb().size
+			var box := _fit_box(base).size
 			_area_scale[mesh] = sqrt(_top_area(_rims[base]) / (box.x * box.z * _top_area(_rims[mesh])))
 		else:
 			_rims[mesh] = _top_rim(mesh)
@@ -110,8 +129,12 @@ func _top_rim(mesh: Mesh) -> PackedVector2Array:
 	return PackedVector2Array()
 
 
+func _fit_box(mesh: Mesh) -> AABB:
+	return _fit_boxes[mesh] if _fit_boxes.has(mesh) else mesh.get_aabb()
+
+
 func pose(id: StringName, mesh: Mesh, size: Vector2) -> Transform3D:
-	var box := mesh.get_aabb()
+	var box := _fit_box(mesh)
 	var angle := deg_to_rad(angles.get(id, 0.0))
 	var factor: float = factors.get(id, 1.1)
 	var scale := sqrt(size.x * size.y / (box.size.x * box.size.z)) * factor

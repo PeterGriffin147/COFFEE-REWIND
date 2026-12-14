@@ -1,5 +1,18 @@
 # Coffee Rewind 素材授权记录
 
+## v1.1.0 Post-Jam Edition · 样件 · 2026-12-15
+
+本节仅适用于独立的 `post-jam/art-overhaul` 分支。项目负责人已允许在赛后作品集开发中使用 AI 辅助美术。下方比赛版的来源、声明与打包核查均保留为历史记录，原发布包未改写。
+
+| 资源 | 制作方式与来源 | 使用范围 |
+| --- | --- | --- |
+| Macchiato | Codex 辅助编写并执行 Blender Python 脚本，重新构建身体、眼睛、面部及奶心，沿用项目角色设定与动作驱动 | `scenes/player/player.tscn` |
+| Espresso、Crema | 从项目方提供的 coffee1 和项目据此衍生的 foam1 中提取安全顶缘，按原尺寸构建新液体网格。法线、泡色与弧光由脚本制作 | `scripts/coffee/coffee_visuals.gd` 中两种样件和角色融化池。其余普通咖啡共用新底色 |
+| Demitasse | 从空场景构建杯体、卷口与杯耳。程序化绘制并烘焙陶釉及双面咖啡枝叶。仅按原关卡姿态校核落桌，不使用 Kenney 网格或贴图 | 仅 `scenes/main.tscn → TippedCup` |
+| 摄影与验证 | Blender Cycles 渲染、Godot 实时视口截图和本机字体拼版。制作脚本、源模型与预览在 `art_source/` | 开发资料，不随游戏导出 |
+
+新资源由项目以 AI 辅助方式制作，没有新增下载美术、字体或音频。沿用的项目原件与历史衍生物分开登记。本轮不改变它们的权利归属。仍使用 Kenney 外围餐具及色板、Poly Haven 木材、fervinas 金豆和 Godot 标志，继续保留相关许可与署名。两段音效也继续使用。详见[逐项审计](ART_OVERHAUL.md)与[引用索引](ART_REFERENCES.md)。公开发行前按最终打包内容重核声明。
+
 ## v1.0.0 发布核查 · 2026-12-12
 
 - [Coffee bean - PBR](https://sketchfab.com/3d-models/coffee-bean-pbr-ac5f051f20fa4912bfe100d6ae98ef82) 由 [fervinas](https://sketchfab.com/fervinas) 制作，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。依据为 `assets/materials/coffee_bean_-_pbr.glb` 内的 `asset.extras` 作者、许可与来源字段，原网页本次未能直接打开。导入时带三张关联贴图，运行时居中、缩放、旋转并覆盖金色材质。原结算页已有简短署名。两包均附 [CREDITS.txt](release/CREDITS.txt) 完整署名，Web 发布页也应保留可访问的链接。

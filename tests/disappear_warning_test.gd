@@ -37,7 +37,8 @@ func _run() -> void:
 	print("---")
 	print("CHECKS=%d FAILURES=%d" % [_checks, _failures])
 	print("RESULT=%s" % ("PASS" if _failures == 0 else "FAIL"))
-	await _frames(2)
+	# 快进时落地音效可能尚在混音。等测试场景和播放器释放后再退出。
+	await preload("res://tests/sfx_output.gd").unload_fixture(self)
 	get_tree().quit(0 if _failures == 0 else 1)
 
 

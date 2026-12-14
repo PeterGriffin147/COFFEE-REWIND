@@ -4,7 +4,7 @@
 
 玩家只能站在被咖啡覆盖的地方，必须通过跳跃跨越没有咖啡的区域。咖啡会从桌面流下斜坡，在坡底因重力异常漂浮到空中，玩家沿着漂浮的咖啡返回起点。
 
-> 当前状态：**第 5 阶段完成** —— 角色控制、第三人称摄像机、咖啡安全区域、边缘缓冲、咖啡泡沫、咖啡因系统与 HUD、80 m 灰盒关卡（含检查点）均已实现。详见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+> **v1.1.0 Post-Jam Edition · 第一阶段预览**　当前工作树为赛后独立美术分支。查看[四件样品](art_source/renders/style.png)、[实机对比](art_source/renders/compare.png)、[美术审计](docs/ART_OVERHAUL.md)和[进度](docs/PROGRESS.md)。下方早期关卡说明中保留了开发阶段的测试方式。
 
 ## 环境要求
 
@@ -17,7 +17,8 @@
 ### 编辑器
 
 1. 打开 Godot，选择「导入」，指向本目录的 `project.godot`。
-2. 按 `F5` 运行，启动场景 `scenes/main.tscn` 会加载咖啡测试地图 `scenes/levels/coffee_test.tscn`。
+2. 按 `F5` 启动英文主菜单，选择 **START GAME** 进入正式地图 `scenes/main.tscn`。
+3. 单独预览样件可打开 `tests/art_review.tscn` 并按 `F6`。空格切至下一机位，Esc 退出。
 
 ### 命令行
 
@@ -134,7 +135,7 @@ res://
 | 基准分辨率 | 1280 × 720 |
 | 拉伸模式 | `canvas_items` / `expand` |
 | 渲染器 | Compatibility (`gl_compatibility`) |
-| 启动场景 | `res://scenes/main.tscn` |
+| 启动场景 | `res://scenes/ui/main_menu.tscn` |
 | 物理引擎 | Jolt Physics |
 
 ## 文档
@@ -145,4 +146,4 @@ res://
 
 ## 素材说明
 
-本项目**不使用 AI 生成的美术、模型、音乐、音效及视觉素材**。现有视觉仅使用 Godot 内置资源与纯色调试几何体（胶囊体、方块、咖啡色薄片）；正式素材由人工制作或使用符合比赛规则的授权素材。
+本赛后分支经项目负责人授权使用 AI 辅助建模与程序化材质。详见[素材授权与使用说明](docs/ASSET_CREDITS.md)。比赛版原始约束与发行核查留在历史记录中。制作源在 `art_source/`，不随游戏发布。

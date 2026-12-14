@@ -8,18 +8,11 @@
 
 [ext_resource type="Script" path="res://scripts/levels/outbound_branches.gd" id="5"]
 
-[ext_resource type="PackedScene" path="res://assets/models/environment/kenney_food_kit/cup.glb" id="6_cup"]
-[ext_resource type="Texture2D" path="res://assets/models/environment/kenney_food_kit/Textures/colormap.png" id="7_palette"]
+[ext_resource type="PackedScene" path="res://assets/models/post_jam/demitasse.glb" id="6_cup"]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/cafe_decor.tscn" id="8_decor"]
 [ext_resource type="Script" path="res://scripts/levels/environment_motion.gd" id="9_motion"]
 [ext_resource type="Script" path="res://scripts/levels/coffee_distribution.gd" id="10_distribution"]
-
-[sub_resource type="StandardMaterial3D" id="Ceramic"]
-albedo_color = Color(0.79, 0.755, 0.70, 1)
-albedo_texture = ExtResource("7_palette")
-metallic_specular = 0.28
-roughness = 0.52
 
 [node name="Main" type="Node3D"]
 script = ExtResource("10_distribution")
@@ -51,7 +44,6 @@ checkpoint_levels = Array[NodePath]([NodePath("../FlatLevel"), NodePath("../Slop
 transform = Transform3D(-6.99925932, 6.84349697, -2.04375101, 3.80156797, 1.14722462, -9.17779694, -6.04635841, -7.20072391, -3.40457415, 0.86733206, 0.82600172, 3.86849644)
 
 [node name="cup" parent="TippedCup" index="0"]
-material_override = SubResource("Ceramic")
 visibility_range_begin = 3.35
 
 [node name="CafeDecor" parent="." instance=ExtResource("8_decor")]

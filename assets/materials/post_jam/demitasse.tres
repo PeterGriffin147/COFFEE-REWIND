@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/post_jam/demitasse_KilnTransfer.png" id="1_color"]
+
+[resource]
+resource_name = "Painted stoneware"
+albedo_color = Color(0.725, 0.76, 0.81, 1)
+albedo_texture = ExtResource("1_color")
+metallic_specular = 0.25
+roughness = 0.34
