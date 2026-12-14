@@ -4,6 +4,22 @@
 
 [ext_resource type="Script" path="res://scripts/systems/checkpoint_feedback.gd" id="2_feedback"]
 
+[sub_resource type="StyleBoxFlat" id="Toast"]
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.18, 0.075, 0.065, 0.94)
+corner_radius_top_left = 21
+corner_radius_top_right = 21
+corner_radius_bottom_left = 21
+corner_radius_bottom_right = 21
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(1, 0.76, 0.47, 0.72)
+
 [node name="GamePhase" type="Node"]
 script = ExtResource("1")
 
@@ -27,23 +43,28 @@ theme_override_constants/outline_size = 9
 visible = false
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -285.0
+offset_left = -246.0
 offset_right = -25.0
 offset_top = 20.0
-horizontal_alignment = 2
-theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+theme_override_styles/normal = SubResource("Toast")
+theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(1, 0.84, 0.38, 1)
-theme_override_constants/outline_size = 6
+theme_override_constants/outline_size = 0
 
 [node name="CheckpointSaved" type="Label" parent="Overlay"]
 visible = false
-anchor_right = 1.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -142.0
+offset_right = 142.0
+theme_override_styles/normal = SubResource("Toast")
 anchor_top = 0.085
 anchor_bottom = 0.085
 mouse_filter = 2
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(1, 0.84, 0.53, 1)
-theme_override_constants/outline_size = 6
+theme_override_constants/outline_size = 0
 text = "CHECKPOINT SAVED"
 script = ExtResource("2_feedback")

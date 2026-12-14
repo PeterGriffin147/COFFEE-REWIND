@@ -19,14 +19,10 @@ func _ready() -> void:
 	var main := preload("res://scenes/main.tscn").instantiate()
 	add_child(main)
 	if tag == "before":
-		# Only allow reference captures in a checkout with the original prototype table.
-		var table: MeshInstance3D = main.get_node("FlatLevel/Table/Mesh")
-		if table.material_override.albedo_texture != null:
-			push_error("Refusing to overwrite the prototype reference with textured footage.")
-			get_tree().quit(1)
-			return
-	else:
-		_check_decks(main)
+		push_error("Use the jam snapshot for original captures.")
+		get_tree().quit(1)
+		return
+	_check_decks(main)
 	main.get_node("FlatLevel/DebugHud").set_process(false)
 	main.get_node("FlatLevel/DebugHud").hide()
 	main.get_node("FlatLevel/CaffeineHud").hide()
@@ -72,26 +68,28 @@ func _ready() -> void:
 	get_tree().quit()
 
 func _check_decks(main: Node) -> void:
-	var flat: MeshInstance3D = main.get_node("FlatLevel/Table/Mesh")
-	var decks: Array[MeshInstance3D] = [flat]
-	for segment in ["F", "G", "H", "Base"]:
-		decks.append(main.get_node("SlopeLevel/SlopeSurface/" + segment))
-	var base: StandardMaterial3D = flat.material_override
-	var phase := 0.0
-	for deck in decks:
-		var material: StandardMaterial3D = deck.material_override
-		var box: BoxMesh = deck.mesh
-		assert(material.uv1_triplanar and not material.uv1_world_triplanar)
-		assert(material.uv1_scale.is_equal_approx(Vector3.ONE * 0.2))
-		assert(material.texture_repeat and material.texture_filter == BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC)
-		assert(material.normal_enabled and material.normal_texture == base.normal_texture)
-		assert(material.albedo_texture == base.albedo_texture and material.roughness_texture == base.roughness_texture)
-		# The left end of the next local X axis must meet the previous tile phase modulo 1.
-		var half_span := box.size.x * material.uv1_scale.x * 0.5
-		var gap := material.uv1_offset.x - half_span - phase
-		assert(absf(gap - roundf(gap)) < 0.00001)
-		phase = material.uv1_offset.x + half_span
-	for texture: Texture2D in [base.albedo_texture, base.normal_texture, base.roughness_texture]:
+	var flat: MeshInstance3D = main.get_node("FlatLevel/Table/MapleDeck/Maple")
+	var ramp: MeshInstance3D = main.get_node("SlopeLevel/SlopeSurface/MapleDeck/Maple")
+	var base := flat.get_active_material(0) as StandardMaterial3D
+	assert(base == ramp.get_active_material(0))
+	assert(base.texture_repeat and base.texture_filter == BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC)
+	assert(base.normal_enabled)
+	for texture: Texture2D in [base.albedo_texture, base.normal_texture]:
 		assert(texture.get_size() == Vector2(1024, 1024))
 		assert(texture.get_image().has_mipmaps())
-	print("WOOD five decks, tile phases, shared maps and mipmaps OK")
+	# Each top station must meet the collision surface and keep the same longitudinal UV phase.
+	var stations := [Vector3(0, 0, 0), Vector3(80, 0, 80), Vector3(91.817693, -2.0837781, 92),
+			Vector3(108.73216, -8.24014, 110), Vector3(126.05267, -18.24014, 130), Vector3(136.05267, -18.24014, 140)]
+	for deck: MeshInstance3D in [flat, ramp]:
+		var arrays := deck.mesh.surface_get_arrays(0)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+		var shift := Vector3(40, -0.25, 0) if deck == flat else Vector3.ZERO
+		for station: Vector3 in (stations.slice(0, 2) if deck == flat else stations.slice(1)):
+			var hits := 0
+			for i in verts.size():
+				var p := verts[i] + shift
+				if absf(p.x - station.x) < 0.0001 and absf(p.y - station.y) < 0.0001 and absf(uv[i].x * 18.0 - station.z) < 0.001:
+					hits += 1
+			assert(hits >= 2, str(station))
+	print("WOOD five spans, UV continuity, shared baked texture and normal OK")

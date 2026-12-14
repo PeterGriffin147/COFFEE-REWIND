@@ -2,7 +2,7 @@ extends Node3D
 ## A fixed-seed view of the actual level. Only this review scene moves the player/camera.
 const LEVEL := preload("res://scenes/main.tscn")
 const FOLDER := "res://art_source/renders/"
-var _label := "after"
+var _label := "cafe/after"
 signal next_view
 var _manual := false
 var _bench := false
@@ -92,6 +92,13 @@ func _ready() -> void:
 	phase.get_node("Overlay").hide()
 	await _view("cup", Vector3(1.9, 0.94, 1.85), Vector3(3.55, 2.35, -5.4), 35.0)
 	await _view("face", Vector3(2, 0.32, 0), Vector3(0.65, 0.48, -2.12), 29.0)
+	var decor := _world.get_node("CafeDecor")
+	for group: String in ["MorningTea", "ButterCroissant", "HoneyAndSpoon", "MilkBreak", "GlazedRing", "BiscuitPair"]:
+		var cluster: Node3D = decor.get_node(group)
+		var focus := cluster.global_position + Vector3.UP * 0.65
+		if group in ["MorningTea", "GlazedRing", "MilkBreak"]:
+			focus.z += 0.65
+		await _view(group.to_snake_case(), focus, Vector3(2.1, 4.2, 6.2), 41.0)
 	_world.process_mode = Node.PROCESS_MODE_INHERIT
 	await _place(coffee)
 	_world.process_mode = Node.PROCESS_MODE_DISABLED

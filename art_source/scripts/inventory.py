@@ -42,6 +42,9 @@ def scan(path):
             else:
                 label = image.get('name',str(i))
                 src = path.with_name(f'{path.stem}_{label}.png')
+            # The ramp reuses the table's two external textures via maple.tres.
+            if path.stem == 'maple_slope':
+                continue
             assert src.is_file(), src
             REFS[relative(src)].append(f'{name} · images[{i}]')
         return
@@ -69,7 +72,7 @@ def scan(path):
             if token in ids and ids[token].endswith('.glb'):
                 SCENE[(name,n)] = (ids[token], node.lstrip('/'))
     if name == 'tests/art_rims.gd':
-        for stem in ('coffee1','foam1'):
+        for stem in ['coffee'+str(i) for i in range(1,8)]+['foam1','foam2']:
             REFS[f'assets/materials/{stem}.glb'].append(name+' · key')
 
 
@@ -83,7 +86,7 @@ def record(target):
 
 
 def render():
-    LINES.extend(['# 第一阶段资源引用索引', '',
+    LINES.extend(['# 赛后桌面版资源引用索引', '',
         '由 [inventory.py](../art_source/scripts/inventory.py) 在项目目录逐文件生成。来源、问题、制作状态及运行时分派见[主报告](ART_OVERHAUL.md)。',
         '', '路径从项目根目录起算，冒号后为行号。索引包含测试、导入器外部材质映射和 GLB 图像槽。省略导入器对自身的记录、引擎缓存、文档、渲染留样、构建及发布文件。未直接引用的资源仍可能被全资源导出预设打包。', ''])
     for title,exts in CATEGORIES.items():

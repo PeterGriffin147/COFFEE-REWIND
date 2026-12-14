@@ -13,6 +13,7 @@ var _failures := 0
 
 func _ready() -> void:
 	shell = MENU.instantiate()
+	shell.settings_path = "user://display_test.cfg"
 	add_child(shell)
 	await _frames(8)
 	var phase := OS.get_environment("DISPLAY_TEST_PHASE")

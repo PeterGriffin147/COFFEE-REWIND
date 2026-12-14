@@ -6,20 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/coffee/coffee_flow.tscn" id="4_nmk5w"]
 [ext_resource type="PackedScene" path="res://scenes/coffee/coffee_flow_foam.tscn" id="5_q2oby"]
 [ext_resource type="Script" path="res://scripts/coffee/coffee_foam.gd" id="6_3d3bl"]
-[ext_resource type="Material" path="res://resources/environment/wood_table.tres" id="wood"]
-[ext_resource type="Material" path="res://resources/environment/wood_table_fg.tres" id="wood_fg"]
-
-[sub_resource type="BoxMesh" id="DeckF"]
-size = Vector3(12, 0.12, 28)
-
-[sub_resource type="BoxMesh" id="DeckG"]
-size = Vector3(18, 0.12, 28)
-
-[sub_resource type="BoxMesh" id="DeckH"]
-size = Vector3(20, 0.12, 28)
-
-[sub_resource type="BoxMesh" id="DeckBase"]
-size = Vector3(10, 0.12, 28)
+[ext_resource type="PackedScene" path="res://assets/models/post_jam/maple_slope.glb" id="maple"]
 
 [sub_resource type="ConcavePolygonShape3D" id="Ground"]
 data = PackedVector3Array(80.0000000, 0.0000000, -14.0000000, 91.8176930, -2.0837781, -14.0000000, 80.0000000, 0.0000000, 14.0000000, 80.0000000, 0.0000000, 14.0000000, 91.8176930, -2.0837781, -14.0000000, 91.8176930, -2.0837781, 14.0000000, 91.8176930, -2.0837781, -14.0000000, 108.7321602, -8.2401407, -14.0000000, 91.8176930, -2.0837781, 14.0000000, 91.8176930, -2.0837781, 14.0000000, 108.7321602, -8.2401407, -14.0000000, 108.7321602, -8.2401407, 14.0000000, 108.7321602, -8.2401407, -14.0000000, 126.0526683, -18.2401407, -14.0000000, 108.7321602, -8.2401407, 14.0000000, 108.7321602, -8.2401407, 14.0000000, 126.0526683, -18.2401407, -14.0000000, 126.0526683, -18.2401407, 14.0000000, 126.0526683, -18.2401407, -14.0000000, 136.0526683, -18.2401407, -14.0000000, 126.0526683, -18.2401407, 14.0000000, 126.0526683, -18.2401407, 14.0000000, 136.0526683, -18.2401407, -14.0000000, 136.0526683, -18.2401407, 14.0000000)
@@ -47,25 +34,7 @@ script = ExtResource("1_e2u2i")
 
 [node name="SlopeSurface" type="StaticBody3D" parent="." unique_id=879876271]
 
-[node name="F" type="MeshInstance3D" parent="SlopeSurface"]
-transform = Transform3D(0.9848078, 0.1736482, 0.0000000, -0.1736482, 0.9848078, 0.0000000, 0.0000000, 0.0000000, 1.0000000, 85.8984276, -1.1009775, 0.0000000)
-material_override = ExtResource("wood_fg")
-mesh = SubResource("DeckF")
-
-[node name="G" type="MeshInstance3D" parent="SlopeSurface"]
-transform = Transform3D(0.9396926, 0.3420201, 0.0000000, -0.3420201, 0.9396926, 0.0000000, 0.0000000, 0.0000000, 1.0000000, 100.2544054, -5.2183410, 0.0000000)
-material_override = ExtResource("wood_fg")
-mesh = SubResource("DeckG")
-
-[node name="H" type="MeshInstance3D" parent="SlopeSurface"]
-transform = Transform3D(0.8660254, 0.5000000, 0.0000000, -0.5000000, 0.8660254, 0.0000000, 0.0000000, 0.0000000, 1.0000000, 117.3624142, -13.2921022, 0.0000000)
-material_override = ExtResource("wood")
-mesh = SubResource("DeckH")
-
-[node name="Base" type="MeshInstance3D" parent="SlopeSurface"]
-transform = Transform3D(1.0000000, 0.0000000, 0.0000000, -0.0000000, 1.0000000, 0.0000000, 0.0000000, 0.0000000, 1.0000000, 131.0526683, -18.3001407, 0.0000000)
-material_override = ExtResource("wood")
-mesh = SubResource("DeckBase")
+[node name="MapleDeck" parent="SlopeSurface" instance=ExtResource("maple")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SlopeSurface"]
 shape = SubResource("Ground")

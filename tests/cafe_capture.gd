@@ -76,7 +76,15 @@ func inspect_decor() -> void:
 		props.append(bounds)
 		names.append(str(mesh.get_parent().get_parent().name))
 		check(bounds.position.x >= 0 and bounds.end.x <= 136.053 and bounds.position.z >= -14 and bounds.end.z <= 14, "table edge " + str(mesh.get_path()))
-	check(materials.size() == 1 and props.size() == 40, "shared tableware")
+	var expected := [
+		preload("res://assets/materials/post_jam/demitasse.tres"),
+		preload("res://assets/materials/post_jam/porcelain.tres"),
+		preload("res://assets/materials/post_jam/pastry.tres"),
+		preload("res://assets/materials/post_jam/brass.tres"),
+	]
+	check(props.size() == 40 and materials.size() == expected.size(), "shared tableware")
+	for mat in expected:
+		check(materials.has(mat), mat.resource_path)
 	print("CAFE props=", props.size(), " materials=", materials.size(), " triangles=", triangles)
 
 

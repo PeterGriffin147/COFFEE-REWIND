@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/post_jam/maple_table_Maple.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/models/post_jam/maple_table_Pores.png" id="2"]
+
+[resource]
+resource_name = "Butterscotch maple"
+albedo_texture = ExtResource("1")
+albedo_color = Color(0.585, 0.612, 0.658, 1)
+vertex_color_use_as_albedo = true
+roughness = 0.57
+metallic_specular = 0.21
+normal_enabled = true
+normal_texture = ExtResource("2")
+normal_scale = 0.64
+texture_filter = 5

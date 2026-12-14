@@ -1,5 +1,68 @@
 # Coffee Rewind · Post-Jam 美术重制
 
+## 2026-12-15 · 桌面与 UI 整体重制
+
+第一阶段的四件样品已扩展到所有实际游戏实例。当前版本有 23 个运行模型和 25 个可编辑 Blender 文件，包含两份布景。下方第一阶段记录保留用于比较。对应工程为 `F:\GODOT\coffee-rewind-post-jam`。
+
+[主菜单实机](../art_source/renders/cafe/menu.png) · [六组桌面近景](../art_source/renders/cafe/tableware.png) · [游戏中](../art_source/renders/cafe/after_spawn.png) · [斜坡](../art_source/renders/cafe/slope.jpg) · [返程](../art_source/renders/cafe/return.jpg) · [全收集结算](../art_source/renders/cafe/results.png) · [全量引用表](ART_REFERENCES.md)
+
+![赛前与赛后游戏截图](../art_source/renders/cafe/comparison.png)
+
+### 制作和引用清单
+
+下表每个主名均对应 `art_source/blender/<主名>.blend` 和 `assets/models/post_jam/<主名>.glb`。第一阶段已完成的四件沿用。新增 19 个独立模型，逐件从两个方向实际渲染，原图见 [cafe 目录](../art_source/renders/cafe/)。新增模型、程序化贴图和布景由 AI 辅助编写的 Blender 脚本生成。烘焙及建模只使用本项目已有轮廓、关卡尺寸和新建几何体。未加工第三方下载的模型或纹理。
+
+| 资产主名 | 数量与引用 | 制作、复查及验收 |
+| --- | --- | --- |
+| espresso、espresso_2 至 espresso_7 | 47 块普通液面，含流动平台和检查点。`scripts/coffee/coffee_visuals.gd` | 七种原始落脚轮廓，顶缘向下内收，沿边缘铺收尖亮带。保留原存档覆盖色，去返程全部通过 |
+| crema、crema_2 | 11 块泡沫，同一分派脚本 | 各自的 1K 烘焙色图和法线，侧壁分区，保留两块长条泡沫的原尺寸。缩小、预警与消失通过 |
+| macchiato、demitasse | 原玩家、起点倾杯及另外 5 只普通杯 | 保留第一阶段动作和杯型，移除普通杯上的旧色板覆盖。起点、接地和失重通过 |
+| saucer、spoon | 7 只釉碟、6 支黄铜勺 | 旋转成型卷边、彩釉同心线、曲面勺头和镶嵌装饰 |
+| biscuit、chip、croissant | 5 块果酱饼干、5 块巧克力豆饼干、4 只可颂 | 压花波纹、嵌粒、弧形烘烤层。复核落桌与俯视辨识度 |
+| chocolate、honey、donut、carton | 4 块带包装巧克力、2 罐蜂蜜、1 只糖霜甜甜圈、1 盒奶 | 压块与纸套、蜂纹、下垂糖衣和折口。陶瓷、食品、黄铜共享 `ceramics.gdshader` 及三份材质，修正 Compatibility 顶点颜色过暗 |
+| golden_bean | `scenes/coffee/golden_bean.tscn` 的 10 处收集实例 | 双面弯槽，重新调整朝向并加视觉旋转与上下起伏，仅动子网格，原触发体、条件和位置未变 |
+| maple_table、maple_slope | `flat_level.tscn → Table/MapleDeck`、`slope_level.tscn → SlopeSurface/MapleDeck` | 80 m 平地和 F/G/H/坡底连成五段，按行程对齐 UV，圆弧桌沿与双色嵌线。两件共享 `maple.tres` 的 1K 木纹及法线，测过每个接缝与返程退场 |
+| morning（仅布景） | `art_source/blender/morning.blend` → `assets/textures/post_jam/morning.png` → `scripts/ui/cafe_theme.gd` | 使用本项目模型布置的 1920 × 1080 Cycles 主菜单画面。界面元素与背景分开，菜单不用实时渲染 3D 布景 |
+
+`scenes/environment/cafe_decor.tscn` 保持原有 19 组、40 处装饰。加上起点杯共 41 / 41 处已换。全部 11 个第三方 GLB、旧木纹三图、色板、金豆贴图均解除正式关卡依赖。旧文件留在源码归档，导出预设排除。原 Godot 图标与音效继续沿用，授权见 [ASSET_CREDITS](ASSET_CREDITS.md)。
+
+### 视觉与 UI
+
+- 检查 Blender 实图后调整了金豆凹槽、竖直道具取景、木纹对比和桌面灯光。实机复查后补上杯碟和糕点顶点色、修正色彩空间，恢复部分小件的接触阴影。平地和斜坡共用暖色天空渐变。
+- 主菜单、[帮助](../art_source/renders/cafe/help.png)、[暂停](../art_source/renders/cafe/pause.png)、[设置](../art_source/renders/cafe/settings.png)、退出确认与结算更新为奶油色底、深青按钮、焦糖色焦点环。窄窗口采用居中布局。保留英文、原控件、设置持久化和键鼠操作。
+- [HUD](../art_source/renders/cafe/playing.png) 将咖啡因标题、圆角刻度条及数值放在一行，充满时变为亮金色。右上角收集计数和存档提示增加背景。已移除旧金豆的结算署名，历史授权记录仍保留。
+- 在 Godot 中打开 [art_review.tscn](../tests/art_review.tscn) 按 F6，空格浏览 15 个机位，Esc 退出。截图来自运行中的主关卡，近景使用测试相机，正式流程仍按原控制方式运行。
+
+### 复现与回归
+
+- 在项目根目录运行 `blender -b --factory-startup -t 8 --python-exit-code 1 -P art_source/scripts/cafe.py -- all`。也可选择 `liquids`、`bakery`、`timber`、`poster`。先保留手工编辑，命令会重写相应的源、GLB 和预览。布景复用第一阶段源文件。`verify.py` 在 Blender 中回读 25 个 blend 和 23 个 GLB，通过有效网格、UV、三角面和贴图检查。`proofs.ps1 -Cafe` 生成实机对照。
+- `tests/art_rims.gd` 从归档模型取出原始 128 点环线、AABB 位置和尺寸。`cafe.py` 从 `footprints.json` 写出 `resources/coffee/footprints.gd`，运行时无须再加载旧模型。关闭液体网格压缩，消除了首次导入约 0.14 mm 的可见偏差。三个布局 348 组顶缘指纹无变化，实测显示顶缘偏差 0 m。22,255 条支撑射线差异为零。
+- 52 跳主线及三套 69 跳全收集回放均零死亡。装饰测试确认无碰撞体、未挡路，返程漂浮通过。检查点 129 项、返程弧线 99 项、环境 285 项、原四项基础回归与其余动作、音效、预警测试通过。初次错用无窗口模式运行全屏测试，换为独立设置文件及真实窗口后，10 项切换测试和 1 项重启测试均通过。
+- 贴桌薄液面仅接收阴影，上浮后恢复投影。虚拟渲染器在销毁改过投影的网格时曾报空材质，现仅图形窗口应用投影设置，重跑未见该错误。平地重挂测试仍有两条既有 owner 警告。
+
+### 本轮性能
+
+[三组交替回放原始数据](../art_source/cafe_performance.json) 使用同机第一阶段工程和新版，沿用相同的 3 号布局、1280 × 720、RTX 4070、Compatibility、关闭垂直同步与固定模拟步长，每轮 12,536 个帧间隔。数据只反映加速回放吞吐。第一阶段对照带有本次工作开始时已有的三项导入压缩设置，内存和早期报告有差异。
+
+| 指标 | 本轮起点 | 完成后 |
+| --- | ---: | ---: |
+| 平均 FPS | 997.06 | 917.81 |
+| 平均帧间隔 / P95 | 1.003 / 1.266 ms | 1.090 / 1.382 ms |
+| 静态内存峰值均值 | 101.80 MiB | 104.10 MiB |
+| 纹理内存 | 34.86 MiB | 37.98 MiB |
+| 平均绘制调用 | 194.72 | 196.99 |
+| 每帧图元 | 99,055 | 102,066 |
+| 新系列 GLB 三角面合计 | 16,714（4 件） | 69,682（23 件） |
+| 新系列外部位图字节 | 1,754,220 | 6,432,384 |
+| 单平台 PCK 字节 | 20,076,112（第一阶段存档数据） | 8,896,796 |
+| Web / Windows ZIP 同口径估算 | 22,279,120 / 51,149,657 B | 17,267,180 / 46,137,718 B |
+
+两份试导出 PCK 各 183 项，核对 23 个游戏 GLB 全部存在，无旧桌面模型、木纹、旧液体、测试、预览及 Blender 源。ZIP 体积用 `measure.py` 的 `pack` 在内存中测算，沿用原授权文件字节作等口径比较。Windows 试导出程序启动 120 帧通过。尚未在浏览器或低配机上实玩，未打包正式发行版、上传或覆盖比赛压缩包。
+
+---
+
+## 历史记录 · 四件样品阶段
+
 **v1.1.0 Post-Jam Edition 预览 · 2026-12-14 至 15 · 第一阶段待美术确认**
 
 先看角色轮廓、咖啡与奶泡的区分、陶杯彩绘的密度。四个样件已经放进原关卡。画面中的木纹、背景、其他餐具、金豆与界面仍是原版，暂不据此判断最终环境风格。

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/post_jam/ceramics.gdshader" id="1"]
+
+[resource]
+resource_name = "brass"
+shader = ExtResource("1")
+shader_parameter/glaze_roughness = 0.24
+shader_parameter/metal = 0.54

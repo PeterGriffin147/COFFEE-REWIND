@@ -28,7 +28,8 @@ func _measure(phase: String, world: Node3D) -> void:
 		hash_ctx.update(ring.to_byte_array())
 		signature[str(pad.name)] = hash_ctx.finish().hex_encode()
 		_total += 1
-		if not _record and key in ["espresso.glb", "crema.glb"]:
+		if not _record:
+			assert(key.begins_with("espresso") or key.begins_with("crema"))
 			# Every crest point must match a visible corner within 0.1 mm, independently
 			# of vertex order, normals, sidewalls, UV seams and generated collision.
 			var corners := PackedVector2Array()

@@ -11,10 +11,7 @@
 [ext_resource type="Script" path="res://scripts/systems/debug_hud.gd" id="9_udvdh"]
 [ext_resource type="PackedScene" path="res://scenes/ui/caffeine_hud.tscn" id="10_aht0n"]
 [ext_resource type="Script" path="res://scripts/systems/caffeine_hud.gd" id="11_ootuk"]
-[ext_resource type="Material" path="res://resources/environment/wood_table.tres" id="wood"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_gngcs"]
-size = Vector3(80, 0.5, 28)
+[ext_resource type="PackedScene" path="res://assets/models/post_jam/maple_table.glb" id="maple"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3gu1q"]
 size = Vector3(80, 0.5, 28)
@@ -31,8 +28,22 @@ size = Vector3(3, 3, 3)
 [sub_resource type="BoxShape3D" id="BoxShape3D_mua64"]
 size = Vector3(100.5, 6, 60)
 
+[sub_resource type="ProceduralSkyMaterial" id="Morning"]
+sky_top_color = Color(0.36, 0.50, 0.57, 1)
+sky_horizon_color = Color(1, 0.803, 0.617, 1)
+sky_curve = 0.32
+ground_horizon_color = Color(1, 0.803, 0.617, 1)
+ground_bottom_color = Color(0.37, 0.205, 0.245, 1)
+ground_curve = 0.64
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="CafeSky"]
+sky_material = SubResource("Morning")
+
 [sub_resource type="Environment" id="Environment_fjum0"]
-background_mode = 1
+background_mode = 2
+sky = SubResource("CafeSky")
+reflected_light_source = 1
 background_color = Color(0.42, 0.345, 0.34, 1)
 ambient_light_source = 2
 ambient_light_color = Color(1, 0.92, 0.84, 1)
@@ -44,9 +55,7 @@ script = ExtResource("1_dwakd")
 [node name="Table" type="StaticBody3D" parent="." unique_id=81967144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.25, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Table" unique_id=1633475406]
-material_override = ExtResource("wood")
-mesh = SubResource("BoxMesh_gngcs")
+[node name="MapleDeck" parent="Table" instance=ExtResource("maple")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Table" unique_id=638206264]
 shape = SubResource("BoxShape3D_3gu1q")

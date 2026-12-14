@@ -379,7 +379,7 @@ func _choose_pool() -> void:
 	else:
 		_pool_index = (_pool_index + _pool_rng.randi_range(1, count - 1)) % count
 	_pool.mesh = _pool_models[_pool_index]
-	# slime.glb 表面 0 是身体，其余为眼睛。仅覆盖临时液体实例。
+	# Macchiato 表面 0 是身体。仅覆盖临时液体实例。
 	_pool.material_override = _body.get_active_material(0)
 	_pool_pose = LIQUID.pose(&"MeltPool", _pool.mesh, Vector2.ONE * pool_size)
 

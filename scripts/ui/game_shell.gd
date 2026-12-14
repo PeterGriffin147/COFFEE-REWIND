@@ -1,5 +1,6 @@
 extends Node
 
+const CAFE := preload("res://scripts/ui/cafe_theme.gd")
 const WORLD := preload("res://scenes/main.tscn")
 const RESULTS := preload("res://scenes/ui/results.tscn")
 var settings_path := "user://settings.cfg"
@@ -22,6 +23,7 @@ var _mode_note: Label
 var _display_ready := false
 
 func _ready() -> void:
+	screen.theme = CAFE.menu_theme()
 	config.load(settings_path)
 	sensitivity = clampf(float(config.get_value("input", "sensitivity", sensitivity)), 0.0005, 0.009)
 	invert = bool(config.get_value("input", "invert", false))
@@ -183,6 +185,7 @@ func _display_mode_row() -> void:
 	_mode_option.selected = 1 if display.fullscreen else 0
 	_mode_option.disabled = not display.is_available()
 	_mode_option.custom_minimum_size.y = 40
+	_mode_option.add_theme_constant_override("modulate_arrow", 1)
 	stack.add_child(_mode_option)
 	_mode_option.item_selected.connect(func(index: int) -> void:
 		var wanted := index == 1
@@ -192,7 +195,7 @@ func _display_mode_row() -> void:
 		_update_mode_note())
 	_mode_note = Label.new()
 	_mode_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_mode_note.add_theme_color_override("font_color", Color(0.92, 0.84, 0.7, 0.85))
+	_mode_note.add_theme_color_override("font_color", CAFE.GREEN)
 	stack.add_child(_mode_note)
 	_update_mode_note()
 
@@ -247,12 +250,11 @@ func _build(next: String, heading: String, subtitle := "") -> void:
 		screen.remove_child(child)
 		child.queue_free()
 	screen.show()
-	var background := ColorRect.new()
-	background.color = Color(0.10, 0.051, 0.035, 0.91 if world else 1.0)
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	screen.add_child(background)
+	var menu := page == "menu"
+	CAFE.backdrop(screen, menu, is_instance_valid(world))
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.name = "Frame"
 	screen.add_child(center)
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -261,28 +263,50 @@ func _build(next: String, heading: String, subtitle := "") -> void:
 	panel = PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(panel)
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color("38201a")
-	box.set_corner_radius_all(18)
-	box.set_border_width_all(1)
-	box.border_color = Color("79503c")
-	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
-		box.set_content_margin(side, 28)
+	panel.minimum_size_changed.connect(_resize, CONNECT_DEFERRED)
+	var box := CAFE.rounded(Color.TRANSPARENT if menu else CAFE.CREAM, 28)
+	if not menu:
+		box.shadow_size = 16
+		box.shadow_color = Color("210e0e44")
+		box.shadow_offset = Vector2(0, 6)
+	box.set_content_margin_all(10 if menu else 30)
 	panel.add_theme_stylebox_override("panel", box)
 	stack = VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 12)
+	stack.add_theme_constant_override("separation", 13)
 	panel.add_child(stack)
+	if menu:
+		var motif := Control.new()
+		motif.custom_minimum_size.y = 21
+		motif.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stack.add_child(motif)
+		motif.draw.connect(CAFE.rewind_mark.bind(motif))
 	var title := _text(heading)
-	title.add_theme_font_size_override("font_size", 40)
+	CAFE.headline(title, menu)
 	if subtitle != "":
-		_text(subtitle)
-	var band := HSeparator.new()
-	stack.add_child(band)
+		var line := _text(subtitle)
+		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		line.add_theme_font_size_override("font_size", 17)
+		line.add_theme_color_override("font_color", Color("773923"))
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 10 if menu else 2
+	stack.add_child(gap)
 	_resize.call_deferred()
+	var enter := panel.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	enter.tween_property(panel, "modulate", Color.WHITE, 0.19).from(Color(1, 0.94, 0.85, 0.84))
+
 
 func _resize() -> void:
-	if is_instance_valid(scroll):
-		scroll.custom_minimum_size = Vector2(minf(560, maxf(140, screen.size.x - 24)), minf(panel.get_combined_minimum_size().y, maxf(120, screen.size.y - 24)))
+	if not is_instance_valid(scroll) or not screen.has_node("Frame"):
+		return
+	var menu := page == "menu"
+	var wide := menu and screen.size.x / maxf(screen.size.y, 1.0) >= 1.28
+	var frame: CenterContainer = screen.get_node("Frame")
+	frame.anchor_right = 0.46 if wide else 1.0
+	if menu:
+		screen.get_node("NarrowTint").visible = not wide
+	var width := minf(366 if menu else 558, maxf(140, screen.size.x * frame.anchor_right - 28))
+	scroll.custom_minimum_size = Vector2(width, minf(panel.get_combined_minimum_size().y, maxf(120, screen.size.y - 24)))
+
 
 func _text(value: String) -> Label:
 	var label := Label.new()
@@ -294,7 +318,7 @@ func _text(value: String) -> Label:
 func _button(title: String, callback: Callable) -> void:
 	var button := Button.new()
 	button.text = title
-	button.custom_minimum_size.y = 43
+	CAFE.style_button(button, title in ["START GAME", "PLAY AGAIN", "RESUME", "BACK", "CANCEL"])
 	stack.add_child(button)
 	button.pressed.connect(callback)
 	if stack.get_child_count() and get_viewport().gui_get_focus_owner() == null:

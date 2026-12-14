@@ -415,8 +415,8 @@ def foam_maps(ring):
     return bake_image('CremaTint',field),bake_image('CremaRelief',.5+.5*normal,True)
 
 
-def liquid(foam):
-    record = RIMS['foam1' if foam else 'coffee1']
+def liquid(foam, record=None):
+    record = record or RIMS['foam1' if foam else 'coffee1']
     pts = np.asarray([(x,-z) for x,z in reversed(record['rim'])])
     n = len(pts)
     if foam:
@@ -443,9 +443,10 @@ def liquid(foam):
         a = tau*i/n
         c = col(shape[j][3])
         return [v*(.882+.098*cos(a-.1)+.02*cos(8*a)) for v in c]
+    uv_scale = min(1., .996 / np.abs(pts).max())
     def topuv(i,j):
         x,y,_ = rows[j][i%n]
-        return (.5+.49*x,.5+.49*y)
+        return (.5+.49*x*uv_scale,.5+.49*y*uv_scale)
     f.loft(rows,colors=tint,uv=topuv)
     if foam:
         split = 4*6*n

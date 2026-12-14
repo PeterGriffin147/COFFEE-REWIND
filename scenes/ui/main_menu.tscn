@@ -3,28 +3,6 @@
 [ext_resource type="Script" path="res://scripts/ui/game_shell.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/systems/display_manager.gd" id="2_display"]
 
-[sub_resource type="StyleBoxFlat" id="Button"]
-bg_color = Color(0.43, 0.24, 0.16, 1)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_left = 7
-corner_radius_bottom_right = 7
-
-[sub_resource type="StyleBoxFlat" id="Hover"]
-bg_color = Color(0.61, 0.35, 0.21, 1)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_left = 7
-corner_radius_bottom_right = 7
-
-[sub_resource type="Theme" id="Theme"]
-default_font_size = 20
-Label/colors/font_color = Color(1, 0.91, 0.76, 1)
-Button/colors/font_color = Color(1, 0.94, 0.84, 1)
-Button/styles/normal = SubResource("Button")
-Button/styles/hover = SubResource("Hover")
-Button/styles/pressed = SubResource("Button")
-
 [node name="GameShell" type="Node"]
 process_mode = 3
 script = ExtResource("1")
@@ -42,6 +20,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme")
 
 [connection signal="resized" from="Overlay/Screen" to="." method="_resize"]

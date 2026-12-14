@@ -186,6 +186,11 @@ func set_debug_boundaries(enabled: bool, buffer_distance: float) -> void:
 func set_visual_lift(weight: float) -> void:
 	_lift_weight = weight
 	if _liquid:
+		# 紧贴桌面的薄液面仍接收角色阴影，离桌后才向下投影。
+		# 无窗口测试使用虚拟渲染器，销毁带投影覆盖的网格时会查询不存在的材质。
+		if DisplayServer.get_name() != "headless":
+			model_instance.cast_shadow = (GeometryInstance3D.SHADOW_CASTING_SETTING_ON if weight > 0.0
+					else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 		# 模型顶盖已对齐局部零点。坡底保留桌面上方的原顶面。
 		var base_depth := visuals.drop_depth if support else thickness
 		_liquid.scale.y = lerpf(thickness, base_depth * visuals.return_depth_multiplier, weight)
