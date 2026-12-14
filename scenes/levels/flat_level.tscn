@@ -1,0 +1,282 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/flat_level.gd" id="1_dwakd"]
+[ext_resource type="PackedScene" path="res://scenes/coffee/coffee_puddle.tscn" id="2_krd5v"]
+[ext_resource type="Script" path="res://scripts/coffee/coffee_puddle.gd" id="3_saq5a"]
+[ext_resource type="PackedScene" path="res://scenes/coffee/coffee_foam.tscn" id="4_rigrr"]
+[ext_resource type="Script" path="res://scripts/coffee/coffee_foam.gd" id="5_kpvbx"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_dllay"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="7_hj4ht"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_hud.tscn" id="8_witg2"]
+[ext_resource type="Script" path="res://scripts/systems/debug_hud.gd" id="9_udvdh"]
+[ext_resource type="PackedScene" path="res://scenes/ui/caffeine_hud.tscn" id="10_aht0n"]
+[ext_resource type="Script" path="res://scripts/systems/caffeine_hud.gd" id="11_ootuk"]
+[ext_resource type="Material" path="res://resources/environment/wood_table.tres" id="wood"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gngcs"]
+size = Vector3(80, 0.5, 28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3gu1q"]
+size = Vector3(80, 0.5, 28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d5lsg"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_up7h7"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g0bvh"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mua64"]
+size = Vector3(100.5, 6, 60)
+
+[sub_resource type="Environment" id="Environment_fjum0"]
+background_mode = 1
+background_color = Color(0.42, 0.345, 0.34, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.92, 0.84, 1)
+ambient_light_energy = 0.51
+
+[node name="FlatLevel" type="Node3D" groups=["liquid_visuals"] unique_id=1690029501]
+script = ExtResource("1_dwakd")
+
+[node name="Table" type="StaticBody3D" parent="." unique_id=81967144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.25, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Table" unique_id=1633475406]
+material_override = ExtResource("wood")
+mesh = SubResource("BoxMesh_gngcs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table" unique_id=638206264]
+shape = SubResource("BoxShape3D_3gu1q")
+
+[node name="A0_Spawn" type="Node3D" parent="." unique_id=472350984 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+script = ExtResource("3_saq5a")
+size = Vector2(4.6, 3.8)
+polygon_points = PackedVector2Array()
+surface_name = "A0 出生区"
+
+[node name="A1" type="Node3D" parent="." unique_id=726231613 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 7.0346127, 0, -2.620713)
+script = ExtResource("3_saq5a")
+size = Vector2(3.8, 3)
+polygon_points = PackedVector2Array()
+surface_name = "A1"
+
+[node name="A2" type="Node3D" parent="." unique_id=1470556903 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 10.740231, 0, -5.60445)
+script = ExtResource("3_saq5a")
+shape_type = 2
+size = Vector2(3.6, 3)
+polygon_points = PackedVector2Array(1.9, 0.4, 0.8, 1.7, -1.3, 1.2, -1.9, -0.5, 0.3, -1.8)
+surface_name = "A2 不规则"
+
+[node name="A3" type="Node3D" parent="." unique_id=749050895 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.010619, 0, -8.604858)
+script = ExtResource("3_saq5a")
+shape_type = 1
+size = Vector2(3.2, 2.8)
+polygon_points = PackedVector2Array()
+surface_name = "A3 椭圆"
+
+[node name="A4" type="Node3D" parent="." unique_id=763499150 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, 18.459887, 0, -11.370735)
+script = ExtResource("3_saq5a")
+size = Vector2(2.8, 2.4)
+polygon_points = PackedVector2Array()
+surface_name = "A4 蓄力跳"
+
+[node name="B1" type="Node3D" parent="." unique_id=1381429414 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.026424, 0, -7.200915)
+script = ExtResource("3_saq5a")
+size = Vector2(2.8, 2.4)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.36, 0.2, 0.1, 1)
+surface_name = "B1"
+
+[node name="B2" type="Node3D" parent="." unique_id=1878501207 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.819803, 0, -1.9744172)
+script = ExtResource("3_saq5a")
+shape_type = 1
+size = Vector2(3, 2.6)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.36, 0.2, 0.1, 1)
+surface_name = "B2 椭圆 长跳"
+
+[node name="B3" type="Node3D" parent="." unique_id=1357223538 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 27.638681, 0, 1.9532335)
+script = ExtResource("3_saq5a")
+polygon_points = PackedVector2Array()
+debug_color = Color(0.36, 0.2, 0.1, 1)
+surface_name = "B3 小落点"
+
+[node name="B4" type="Node3D" parent="." unique_id=235620370 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, 30.32944, 0, 7.402088)
+script = ExtResource("3_saq5a")
+size = Vector2(2.6, 2.2)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.36, 0.2, 0.1, 1)
+surface_name = "B4 长跳"
+
+[node name="B5_Checkpoint" type="Node3D" parent="." unique_id=1869485876 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.10828, 0, 11.314275)
+script = ExtResource("3_saq5a")
+size = Vector2(4.6, 3.6)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.44, 0.26, 0.13, 1)
+surface_name = "B5 检查点 1"
+
+[node name="C1_Foam5" type="Node3D" parent="." unique_id=1704079974 groups=["coffee_surface"] instance=ExtResource("4_rigrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.588715, 0, 7.6463747)
+script = ExtResource("5_kpvbx")
+dissolve_duration = 5.0
+size = Vector2(2.6, 2.6)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.86, 0.8, 0.71, 1)
+surface_name = "C1 泡沫 5s"
+
+[node name="C2" type="Node3D" parent="." unique_id=2122522871 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 43.240788, 0, 3.3765545)
+script = ExtResource("3_saq5a")
+size = Vector2(2.8, 2.4)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.38, 0.21, 0.11, 1)
+surface_name = "C2"
+
+[node name="C3_Foam5" type="Node3D" parent="." unique_id=1175712064 groups=["coffee_surface"] instance=ExtResource("4_rigrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.410057, 0, 0.56226516)
+script = ExtResource("5_kpvbx")
+dissolve_duration = 5.0
+size = Vector2(2.6, 2.6)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.86, 0.8, 0.71, 1)
+surface_name = "C3 泡沫 5s"
+
+[node name="D1_Foam3" type="Node3D" parent="." unique_id=2112611838 groups=["coffee_surface"] instance=ExtResource("4_rigrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.999065, 0, 3.184277)
+script = ExtResource("5_kpvbx")
+size = Vector2(2.4, 2.4)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.86, 0.8, 0.71, 1)
+surface_name = "D1 泡沫 3s"
+
+[node name="D2_Foam3" type="Node3D" parent="." unique_id=529762198 groups=["coffee_surface"] instance=ExtResource("4_rigrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.288555, 0, 7.1668243)
+script = ExtResource("5_kpvbx")
+size = Vector2(2.4, 2.4)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.86, 0.8, 0.71, 1)
+surface_name = "D2 泡沫 3s"
+
+[node name="D3_Foam3" type="Node3D" parent="." unique_id=1962882593 groups=["coffee_surface"] instance=ExtResource("4_rigrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.64697, 0, 4.713283)
+script = ExtResource("5_kpvbx")
+size = Vector2(2.4, 2.4)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.86, 0.8, 0.71, 1)
+surface_name = "D3 泡沫 3s"
+
+[node name="D4_Checkpoint" type="Node3D" parent="." unique_id=553304 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.867325, 0, -0.051655293)
+script = ExtResource("3_saq5a")
+size = Vector2(4.6, 3.6)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.44, 0.26, 0.13, 1)
+surface_name = "D4 检查点 2"
+
+[node name="E1" type="Node3D" parent="." unique_id=1468653894 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.046005, 0, 2.2955008)
+script = ExtResource("3_saq5a")
+size = Vector2(3, 2.6)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.3, 0.16, 0.08, 1)
+surface_name = "E1 长跳"
+
+[node name="E2_Foam2" type="Node3D" parent="." unique_id=1039923257 groups=["coffee_surface"] instance=ExtResource("4_rigrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.86578, 0, -0.07905793)
+script = ExtResource("5_kpvbx")
+dissolve_duration = 2.0
+size = Vector2(2.4, 2.4)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.86, 0.8, 0.71, 1)
+surface_name = "E2 泡沫 2s"
+
+[node name="E3_Finish" type="Node3D" parent="." unique_id=1926954245 groups=["coffee_surface"] instance=ExtResource("2_krd5v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.7, 0, -1.2804116)
+script = ExtResource("3_saq5a")
+size = Vector2(4.6, 5.6)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.3, 0.16, 0.08, 1)
+surface_name = "E3 终点区"
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=1791384687]
+
+[node name="Checkpoint0" type="Area3D" parent="Checkpoints" unique_id=948935751]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint0" unique_id=1185186911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
+shape = SubResource("BoxShape3D_d5lsg")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Checkpoint0" unique_id=1460486531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.55, 0)
+
+[node name="Checkpoint1" type="Area3D" parent="Checkpoints" unique_id=7744900]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint1" unique_id=1075136407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.14079, 1, 2.4765544)
+shape = SubResource("BoxShape3D_up7h7")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Checkpoint1" unique_id=2096272521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.14079, 0.55, 2.4765544)
+
+[node name="Checkpoint2" type="Area3D" parent="Checkpoints" unique_id=1458062545]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint2" unique_id=663443475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.246, 1, 1.2955008)
+shape = SubResource("BoxShape3D_g0bvh")
+
+[node name="Spawn" type="Marker3D" parent="Checkpoints/Checkpoint2" unique_id=385047046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.246, 0.55, 1.2955008)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=2131076102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.55, 0)
+
+[node name="LevelEnd" type="Marker3D" parent="." unique_id=1498198711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.5, 0.55, 0)
+
+[node name="CaffeineTutorialSpot" type="Marker3D" parent="." unique_id=94528340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.338682, 1.2, 1.2532334)
+
+[node name="FoamTutorialSpot" type="Marker3D" parent="." unique_id=1472263251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 1.2, 2.4765544)
+
+[node name="FallDetector" type="Area3D" parent="." unique_id=2115374125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.25, -8, 0)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallDetector" unique_id=497713553]
+shape = SubResource("BoxShape3D_mua64")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=823560419 instance=ExtResource("6_dllay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.55, 0)
+script = ExtResource("7_hj4ht")
+
+[node name="DebugHud" type="CanvasLayer" parent="." unique_id=775763389 instance=ExtResource("8_witg2")]
+script = ExtResource("9_udvdh")
+
+[node name="CaffeineHud" type="CanvasLayer" parent="." unique_id=35560857 instance=ExtResource("10_aht0n")]
+script = ExtResource("11_ootuk")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1391988401]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+light_color = Color(1, 0.965, 0.92, 1)
+light_energy = 0.77
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1777213845]
+environment = SubResource("Environment_fjum0")

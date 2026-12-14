@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/coffee/coffee_visuals.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Coffee"]
+shading_mode = 0
+albedo_color = Color(0.30, 0.16, 0.08, 1)
+roughness = 0.35
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Foam"]
+shading_mode = 0
+albedo_color = Color(0.86, 0.8, 0.71, 1)
+roughness = 0.35
+cull_mode = 2
+
+[resource]
+script = ExtResource("1")
+return_xz = Vector2(0.8, 0.8)
+return_depth_multiplier = 3.0
+coffee_material = SubResource("Coffee")
+foam_material = SubResource("Foam")
+angles = {"C2":-76,"B3":-45,"B4":-75,"E1":78,"A3":25,"A4":-20,"B1":14,"A0_Spawn":90,"H_EndFixed":90,"D1_Foam3":86,"D2_Foam3":170,"D3_Foam3":46,"D4_Checkpoint":26,"E2_Foam2":-26,"F_Flow1":35,"F_Flow2":120,"F_Flow3":205,"G_Flow1":-105,"G_Flow2":70,"G_Flow3":135,"G_Flow4":20,"G_Flow5":165,"H_Flow1":60,"H_Flow2":-30,"H_Flow3":180,"H_Flow4":110,"H_Foam1":80,"H_Foam2":155,"B5_Checkpoint":184,"C1_Foam5":12}
+factors = {"E3_Finish":0.94,"A0_Spawn":1.04,"H_EndFixed":0.99}

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/coffee/coffee_puddle.tscn" id="1_coffee"]
+[ext_resource type="PackedScene" path="res://scenes/coffee/coffee_foam.tscn" id="2_foam"]
+
+[node name="OverlapTest" type="Node3D"]
+
+[node name="Test_CoffeeOverlap" parent="." instance=ExtResource("1_coffee")]
+position = Vector3(6, 0, 12)
+size = Vector2(3.2, 3.2)
+debug_color = Color(0.26, 0.26, 0.32, 1)
+surface_name = "重叠测试-咖啡"
+
+[node name="Test_FoamOverlap" parent="." instance=ExtResource("2_foam")]
+position = Vector3(7.5, 0, 12)
+dissolve_duration = 5.0
+size = Vector2(3.2, 3.2)
+debug_color = Color(0.86, 0.8, 0.71, 1)
+surface_name = "重叠测试-泡沫"

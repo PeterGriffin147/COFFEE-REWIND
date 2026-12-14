@@ -1,0 +1,82 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/player/third_person_camera.gd" id="2_camera"]
+[ext_resource type="Script" path="res://scripts/systems/caffeine_meter.gd" id="3_caffeine"]
+[ext_resource type="Script" path="res://scripts/player/slime_visual.gd" id="4_slime_visual"]
+[ext_resource type="PackedScene" path="res://assets/player/slime.glb" id="5_slime_model"]
+[ext_resource type="Script" path="res://scripts/player/player_sfx.gd" id="6_sfx"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/slime_jump.ogg" id="7_jump"]
+[ext_resource type="AudioStreamOggVorbis" path="res://assets/audio/slime_land.ogg" id="8_land"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.25
+height = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_camera"]
+radius = 0.15
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="SlimeVisual" type="Node3D" parent="VisualRoot"]
+position = Vector3(0, -0.5, 0)
+script = ExtResource("4_slime_visual")
+
+[node name="Slime" parent="VisualRoot/SlimeVisual" instance=ExtResource("5_slime_model")]
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(0.488, 0.488, 0.488)
+
+[node name="MeltPool" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+
+[node name="DeathOverlay" type="CanvasLayer" parent="."]
+layer = 13
+
+[node name="Black" type="ColorRect" parent="DeathOverlay"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+script = ExtResource("2_camera")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+collision_mask = 9
+shape = SubResource("SphereShape3D_camera")
+spring_length = 5.0
+margin = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 75.0
+near = 0.05
+
+[node name="GroundRayCast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+target_position = Vector3(0, -0.25, 0)
+
+[node name="CaffeineMeter" type="Node" parent="."]
+script = ExtResource("3_caffeine")
+
+[node name="PlayerSfx" type="Node" parent="."]
+script = ExtResource("6_sfx")
+
+[node name="Jump" type="AudioStreamPlayer" parent="PlayerSfx"]
+stream = ExtResource("7_jump")
+bus = &"SFX"
+
+[node name="Land" type="AudioStreamPlayer" parent="PlayerSfx"]
+stream = ExtResource("8_land")
+bus = &"SFX"

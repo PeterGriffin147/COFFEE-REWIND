@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/coffee_test.gd" id="1_exyfx"]
+[ext_resource type="PackedScene" path="res://scenes/coffee/coffee_puddle.tscn" id="2_wcjkw"]
+[ext_resource type="Script" path="res://scripts/coffee/coffee_puddle.gd" id="3_1813b"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_fc5sg"]
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="5_3nbeu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_hud.tscn" id="6_memf3"]
+[ext_resource type="Script" path="res://scripts/systems/debug_hud.gd" id="7_dfvws"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ne6hv"]
+albedo_color = Color(0.3, 0.26, 0.22, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_43jas"]
+size = Vector3(18, 0.5, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3y4c1"]
+size = Vector3(18, 0.5, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p58xd"]
+size = Vector3(60, 6, 60)
+
+[sub_resource type="Environment" id="Environment_fgjbo"]
+background_mode = 1
+background_color = Color(0.11, 0.12, 0.15, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.8, 0.86, 1)
+ambient_light_energy = 0.55
+
+[node name="BufferTest" type="Node3D" unique_id=1929442691]
+script = ExtResource("1_exyfx")
+
+[node name="Table" type="StaticBody3D" parent="." unique_id=609050087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Table" unique_id=1723930548]
+material_override = SubResource("StandardMaterial3D_ne6hv")
+mesh = SubResource("BoxMesh_43jas")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Table" unique_id=506828446]
+shape = SubResource("BoxShape3D_3y4c1")
+
+[node name="RectBig" type="Node3D" parent="." unique_id=1796250259 groups=["coffee_surface"] instance=ExtResource("2_wcjkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 3)
+script = ExtResource("3_1813b")
+size = Vector2(3, 2)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.42, 0.24, 0.12, 1)
+surface_name = "大矩形（边界 x=-3.5）"
+
+[node name="RectSmall" type="Node3D" parent="." unique_id=454171723 groups=["coffee_surface"] instance=ExtResource("2_wcjkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+script = ExtResource("3_1813b")
+size = Vector2(1, 1)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.38, 0.21, 0.1, 1)
+surface_name = "小矩形（边界 x=-4.5）"
+
+[node name="Concave" type="Node3D" parent="." unique_id=1584910503 groups=["coffee_surface"] instance=ExtResource("2_wcjkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3)
+script = ExtResource("3_1813b")
+shape_type = 2
+size = Vector2(3, 3)
+polygon_points = PackedVector2Array(0, 0, 3, 0, 3, 1, 1, 1, 1, 3, 0, 3)
+debug_color = Color(0.36, 0.2, 0.1, 1)
+surface_name = "凹多边形（L 形）"
+
+[node name="Ellipse" type="Node3D" parent="." unique_id=1770971425 groups=["coffee_surface"] instance=ExtResource("2_wcjkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+script = ExtResource("3_1813b")
+shape_type = 1
+size = Vector2(2.5, 2)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.36, 0.2, 0.1, 1)
+surface_name = "椭圆"
+
+[node name="BufferNearA" type="Node3D" parent="." unique_id=1747984519 groups=["coffee_surface"] instance=ExtResource("2_wcjkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -3.5)
+script = ExtResource("3_1813b")
+size = Vector2(1.5, 1.5)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.4, 0.22, 0.11, 1)
+surface_name = "缓冲重叠 A"
+
+[node name="BufferNearB" type="Node3D" parent="." unique_id=178294940 groups=["coffee_surface"] instance=ExtResource("2_wcjkw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -3.5)
+script = ExtResource("3_1813b")
+size = Vector2(1.5, 1.5)
+polygon_points = PackedVector2Array()
+debug_color = Color(0.4, 0.22, 0.11, 1)
+surface_name = "缓冲重叠 B"
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=153923868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.55, 3)
+
+[node name="FallDetector" type="Area3D" parent="." unique_id=1588570648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 0)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallDetector" unique_id=916896387]
+shape = SubResource("BoxShape3D_p58xd")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1529677580 instance=ExtResource("4_fc5sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.55, 3)
+script = ExtResource("5_3nbeu")
+
+[node name="DebugHud" type="CanvasLayer" parent="." unique_id=1811298620 instance=ExtResource("6_memf3")]
+script = ExtResource("7_dfvws")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1568269063]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1575905325]
+environment = SubResource("Environment_fgjbo")

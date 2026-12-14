@@ -1,0 +1,11 @@
+63 help
+105 menu
+119 NEW | 2.00 0.55 0.00 | c=0.00 j=0 d=0 r=0 b=0 t=0.02 | 
+123 TOUCH A0_Spawn | 2.00 0.50 0.00 | c=0.42 j=0 d=0 r=0 b=0 t=0.08 | A0_Spawn
+130 play
+144 JUMP 4.37 | 2.00 0.50 0.00 | c=9.17 j=1 d=0 r=0 b=0 t=0.43 | A0_Spawn
+171 play
+175 TOUCH A0_Spawn | 2.00 0.50 0.00 | c=0.42 j=1 d=0 r=0 b=0 t=0.95 | A0_Spawn
+395 play
+435 JUMP 8.00 | 2.00 0.50 0.00 | c=100.00 j=2 d=0 r=0 b=0 t=5.28 | A0_Spawn
+490 TOUCH A0_Spawn | 2.00 0.50 0.00 | c=0.42 j=2 d=0 r=0 b=0 t=6.20 | A0_Spawn

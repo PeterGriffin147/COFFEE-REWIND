@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/coffee/floating_coffee.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/systems/game_phase.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_hud.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/caffeine_hud.tscn" id="5"]
+
+[ext_resource type="Script" path="res://scripts/levels/floating_test.gd" id="6"]
+
+[sub_resource type="Environment" id="Sky"]
+background_mode = 1
+background_color = Color(0.14, 0.19, 0.24, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.95, 0.9, 1)
+ambient_light_energy = 0.6
+
+[node name="FloatingTest" type="Node3D"]
+script = ExtResource("6")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Sky")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-60, -25, 0)
+light_energy = 1.1
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.55, 0)
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0.55, 0)
+require_coffee_surface = true
+
+[node name="CameraPivot" parent="Player" index="2"]
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Platforms" type="Node3D" parent="."]
+
+[node name="Start" parent="Platforms" instance=ExtResource("1")]
+size = Vector2(8, 48)
+
+[node name="Goal" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(25, 0, 0)
+size = Vector2(6, 48)
+
+[node name="Cross" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(-10, 1, -7)
+amplitude = Vector3(0, 0, 2)
+shape_type = 1
+size = Vector2(4, 3)
+
+[node name="Lift" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(-10, 1, 0)
+amplitude = Vector3(0, 1.5, 0)
+size = Vector2(4, 4)
+
+[node name="Foam" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(-10, 1, 7)
+foam = true
+size = Vector2(4, 4)
+shape_type = 1
+amplitude = Vector3(0.5, 0, 0)
+
+[node name="Gap3" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(9, 0, -20)
+size = Vector2(4, 3)
+
+[node name="Gap5" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(11, 0, -16)
+size = Vector2(4, 3)
+
+[node name="Gap8" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(14, 0, -12)
+size = Vector2(4, 3)
+
+[node name="Gap10" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(16, 0, -8)
+size = Vector2(4, 3)
+
+[node name="Gap12" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(18, 0, -4)
+size = Vector2(4, 3)
+
+[node name="Up1" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(9, 1, 2)
+size = Vector2(4, 3)
+
+[node name="Up2" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(9, 2, 6)
+size = Vector2(4, 3)
+
+[node name="Up3" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(9, 3, 10)
+size = Vector2(4, 3)
+
+[node name="Up4" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(9, 4, 14)
+size = Vector2(4, 3)
+
+[node name="Up5" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(9, 5, 18)
+size = Vector2(4, 3)
+
+[node name="Down2" parent="Platforms" instance=ExtResource("1")]
+position = Vector3(9, -2, 22)
+size = Vector2(4, 3)
+
+[node name="GamePhase" parent="." node_paths=PackedStringArray("player", "checkpoint", "platforms") instance=ExtResource("3")]
+player = NodePath("../Player")
+checkpoint = NodePath("../SpawnPoint")
+platforms = NodePath("../Platforms")
+laboratory = true
+fall_height = -10.0
+
+[node name="DebugHud" parent="." instance=ExtResource("4")]
+
+[node name="CaffeineHud" parent="." instance=ExtResource("5")]
+
+[editable path="Player"]

@@ -1,0 +1,20 @@
+COFFEE REWIND  |  v1.0.0
+Known issues and platform notes
+
+Web
+- On the first START GAME, the menu can appear frozen while WebGL compiles
+  shaders. Allow several seconds before clicking again. Two fresh Chrome
+  sessions on Windows took about 9 to 10 seconds. A reload in the same
+  session took 0.33 seconds. Actual timing depends on the browser and GPU.
+- Click inside the play area after starting or resuming to lock the pointer.
+  Some browsers reserve Esc or F11. Use the host fullscreen control if needed.
+- Desktop keyboard and mouse are required. Mobile, Safari, Firefox and the
+  published itch.io iframe have not been verified.
+
+Windows
+- Keep Coffee_Rewind.exe beside Coffee_Rewind.pck. The executable is unsigned.
+  Some Windows configurations may show a publisher warning.
+
+Both
+- The route is challenging. Foam dissolves and moving puddles can run out.
+  Checkpoints and collected beans last for the current run only.
