@@ -2,6 +2,12 @@
 
 > 最后更新 2026-12-15｜**v1.1.0 Post-Jam Edition 桌面和 UI 重制已接入**。下方保留原型确认及迁移历史。
 
+## 2026-12-15 · 赛后源码托管
+
+**已完成**　赛后分支 `post-jam/art-overhaul` 已配置 [GitHub 仓库](https://github.com/PeterGriffin147/COFFEE-REWIND) 为 `origin`。桌面与 UI 重制对应提交 `a54b86a`，包含 25 份 Blender 源文件和 23 个运行模型。同步范围仅为赛后分支的提交，不含原工作区索引、构建目录、发行 ZIP 和三处本地未提交的贴图压缩设置。
+
+**未验证**　浏览器和低端设备实玩仍待完成。**待确认**　正式发布安排另行决定，本次仅同步代码和项目资源。
+
 ## 2026-12-15 · 赛后桌面、咖啡与 UI
 
 [实机对照](../art_source/renders/cafe/comparison.png) · [道具近景](../art_source/renders/cafe/tableware.png) · [审计和复现](ART_OVERHAUL.md) · [引用索引](ART_REFERENCES.md) · [性能测量](../art_source/cafe_performance.json)
