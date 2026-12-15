@@ -1,0 +1,23 @@
+COFFEE REWIND  |  v0.2  |  Post-Jam Edition
+
+The character, coffee, foam, table, props, bean and menu art were made
+for Coffee Rewind using Blender and Godot with AI-assisted scripting.
+The coffee outlines preserve the original project's landing shapes.
+
+Sound effects
+
+Interface Sounds by Kenney
+https://kenney.nl/assets/interface-sounds
+drop_004.ogg used as slime_jump.ogg. CC0 1.0.
+
+40 CC0 water / splash / slime SFX by rubberduck
+https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+splash_10.ogg used as slime_land.ogg. CC0 1.0.
+Both effects are renamed and played with in-game pitch and gain changes.
+
+CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+
+Godot Engine, https://godotengine.org/
+See the accompanying GODOT_LICENSE.txt and GODOT_COPYRIGHT.txt for engine
+and bundled third-party notices. Godot Engine logo by Andrea Calabro,
+copyright 2017, CC BY 4.0. See GODOT_LOGO_LICENSE.txt.

@@ -1,0 +1,2 @@
+8f34faba239220b5122ac730c6844cddfd1d4fc0b7efb83e9b64393388fdfcf7  Coffee_Rewind_v0.2_Windows.zip
+b74afd3eb890b3a0a12756f91cde03abfee986c97b81a55fd6533e0e8a1a902a  Coffee_Rewind_v0.2_Web.zip

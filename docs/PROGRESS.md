@@ -1,6 +1,14 @@
 # Coffee Rewind — 开发进度
 
-> 最后更新 2026-12-15｜**v1.1.0 Post-Jam Edition 桌面和 UI 重制已接入**。下方保留原型确认及迁移历史。
+> 最后更新 2026-12-15｜**v0.2 Post-Jam Edition**。早期记录中的 v1.1.0 是开发暂定号。
+
+## 2026-12-15 · v0.2 导出与回归
+
+**已完成**　从赛后分支 596b83e 的独立干净副本构建，使用 Godot 4.7.2 Compatibility、工程版号 0.2 和 Windows 文件版号 0.2.0.0。保持原参赛包和 itch.io 不变。本地七处未提交的导入设置不进入此版。见[发行说明](release/v0.2/NOTES.md)、[校验值](release/v0.2/SHA256SUMS.txt)和[GitHub 下载](https://github.com/PeterGriffin147/COFFEE-REWIND/releases/tag/v0.2)。
+
+**已验证**　Windows x64 ZIP 45,447,285 字节，Web 单线程 ZIP 17,822,329 字节。CRC 校验通过，PCK 内容一致。Windows 解压启动通过。Web 包经本地 HTTP 在 Chrome WebGL 2 下实测[主菜单](release/v0.2/menu.jpg)、进入关卡和[起跳](release/v0.2/jump.jpg)。工程回放全收集 10/10、64 跳、零死亡，结算及重开通过。移动、咖啡安全、缓冲、平地共 80 项通过，平地测试保留两条既有 owner 警告。
+
+**未验证**　其他浏览器、低端设备和实机完整通关。Windows 程序未签名。**待确认**　后续其他平台发布计划。
 
 ## 2026-12-15 · 赛后源码托管
 

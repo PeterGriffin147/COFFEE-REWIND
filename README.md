@@ -4,7 +4,7 @@
 
 玩家只能站在被咖啡覆盖的地方，必须通过跳跃跨越没有咖啡的区域。咖啡会从桌面流下斜坡，在坡底因重力异常漂浮到空中，玩家沿着漂浮的咖啡返回起点。
 
-> **v1.1.0 Post-Jam Edition · 桌面与 UI 更新**　已接入全部液面、木桌、餐具、糕点、金豆和新版英文界面。[新旧对比](art_source/renders/cafe/comparison.png) · [道具近景](art_source/renders/cafe/tableware.png) · [美术报告](docs/ART_OVERHAUL.md) · [测试进度](docs/PROGRESS.md)
+> [**v0.2 下载**](https://github.com/PeterGriffin147/COFFEE-REWIND/releases/tag/v0.2) · **Post-Jam Edition · 桌面与 UI 更新**　已接入全部液面、木桌、餐具、糕点、金豆和新版英文界面。[新旧对比](art_source/renders/cafe/comparison.png) · [道具近景](art_source/renders/cafe/tableware.png) · [美术报告](docs/ART_OVERHAUL.md) · [测试进度](docs/PROGRESS.md)
 
 ## 环境要求
 
